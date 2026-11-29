@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test("Etykieta 'Dane użytkownika' nad polem e-mail na stronie /login @E2E-9F53E1C6-1 @module:components", async ({ page }) => {
+test("Etykieta 'LOGIN' nad polem e-mail na stronie /login @E2E-9F53E1C6-1 @module:components", async ({ page }) => {
   // Step 1: Otwórz stronę /login
   await page.goto('/login');
 
@@ -16,15 +16,16 @@ test("Etykieta 'Dane użytkownika' nad polem e-mail na stronie /login @E2E-9F53E
   await expect(loginButton).toHaveText(/Logowanie/);
 
   // Step 2: Sprawdź etykietę nad polem o placeholderze "Email"
-  const userDataLabel = page.getByText('Dane użytkownika', { exact: true });
+  const loginLabel = page.getByText('LOGIN', { exact: true });
 
-  // Step 2 expects: Etykieta ma treść "Dane użytkownika", a na stronie nie ma etykiety o treści "Login"
-  await expect(userDataLabel).toBeVisible();
-  await expect(userDataLabel).toHaveText('Dane użytkownika');
-  const labelBox = await userDataLabel.boundingBox();
+  // Step 2 expects: Etykieta ma treść "LOGIN", a na stronie nie ma etykiety o treści "Login" ani "Dane użytkownika"
+  await expect(loginLabel).toBeVisible();
+  await expect(loginLabel).toHaveText('LOGIN');
+  const labelBox = await loginLabel.boundingBox();
   const fieldBox = await emailField.boundingBox();
   expect(labelBox).not.toBeNull();
   expect(fieldBox).not.toBeNull();
   expect(labelBox!.y).toBeLessThan(fieldBox!.y);
   await expect(page.getByText('Login', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Dane użytkownika', { exact: true })).toHaveCount(0);
 });
