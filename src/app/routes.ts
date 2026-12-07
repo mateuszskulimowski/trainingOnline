@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { FaqPage } from './pages/faq/faq.page';
 // import { CreatePlanUsersPage } from './pages/create-plan-users/create-plan-users.page';
 // import {
 //   AngularFireAuthGuard,
@@ -18,6 +19,7 @@ import { Routes } from '@angular/router';
 // const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['login']);
 
 export const routes: Routes = [
+  { path: 'FAQ', component: FaqPage },
   //   {
   //     path: 'create-plan',
   //     component: CreatePlanUsersPage,
