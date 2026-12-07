@@ -79,6 +79,11 @@ button {
 .bg-lightgray {
   background-color: #d3d3d3;
 }
+.btn:not(:disabled):not([disabled]),
+.mat-mdc-raised-button:not(:disabled):not([disabled]) {
+  background-color: #a12a12 !important;
+  color: #ffffff !important;
+}
 // .font-family {
 //   font-family: Verdana, sans-serif !important;
 // }
